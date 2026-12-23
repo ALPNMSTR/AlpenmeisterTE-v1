@@ -116,14 +116,24 @@ Please bear in mind: Do this at your own risk. It is your own responsibility to 
 
 You'll need some other hardware to assemble the whole controller:
 * 14x Gateron Moonlight HE switches
-* 3x 30mm and 11x 24mm button housings (TODO: source)
+* 3x 30mm and 11x 24mm SiTong button housings: round, snap-in, for full size MX switches (not low profile)
+* TODO: screws for the button housings (they are included if you buy complete SiTong buttons with switches)
 * 14x 5-pin JST PH 2.0mm cables for the buttons (see [Cable routing](#cable-routing) for the lengths)
 * 2x 5-pin JST PH 2.0mm cables, 30cm, to connect board B and board C
 * 3x 4-pin JST PH 2.0mm cables, 20cm, to connect board A and board B
-* 1x I2C OLED display with a 4-pin JST PH 2.0mm cable (TODO: size and type)
-* 1x 4-pin Mini-XLR socket with a 4-pin JST PH 2.0mm plug
+* 1x 0.96" I2C OLED display, 128x64 ([example](https://de.aliexpress.com/item/1005006365881525.html)), with a 4-pin JST PH 2.0mm cable. Get the larger version, about 27mm wide with 23.5mm between the mounting holes. There is also a smaller one that does not fit
+* 1x 4-pin male Mini-XLR panel socket ([example](https://de.aliexpress.com/item/1005004536975732.html)) with a 4-pin JST PH 2.0mm plug
 * 1x 4-pin Mini-XLR to USB-A cable
-* TODO: screws and heat inserts
+* Screws and heat inserts, the hole sizes are measured in the case file:
+
+| Where | Screws | Heat inserts | Hole in the case |
+| --- | --- | --- | --- |
+| Top panel | 6x M4x10 (M4x12 is too long) | 6x M4, 6mm long or shorter | 4.6mm wide, 6mm deep |
+| Bottom panel | 6x M3x8 | 6x M3, 7mm long or shorter | 3.8mm wide, 7mm deep |
+| Boards A, B and C | TODO | 8x M3, 4mm long or shorter | 3.8mm wide, 4mm deep |
+
+You will also need:
+
 * 2x jumpers, 2.0mm pitch, for the empty button connectors
 * Zip ties
 * optional: shoulder strap
