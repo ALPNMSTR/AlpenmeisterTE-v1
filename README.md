@@ -138,7 +138,7 @@ You'll need some other hardware to assemble the whole controller:
 | --- | --- | --- | --- |
 | Top panel (3mm + 2mm) | 6x M4x10 | 6x M4, 5mm outer diameter, up to 5mm long | 4.6mm wide, 6mm deep |
 | Bottom panel (2mm + 2mm) | 6x M3x8 | 6x M3, 4mm outer diameter, 3mm long | 3.8mm wide, 7mm deep |
-| Boards A, B and C (1.6mm) | 8x M3x5 | 8x M3, 4mm outer diameter, 3mm long | 3.8mm wide, 4mm deep |
+| Boards A, B and C (1.6mm) | 6x M3x5 | 6x M3, 4mm outer diameter, 3mm long | 3.8mm wide, 4mm deep |
 
 Do not use longer screws. The inserts push melted plastic to the bottom of the holes, so there is less space than the hole depth suggests.
 
@@ -245,7 +245,7 @@ All button cables meet in the center below L1 and run as one bundle between L2 a
 *This photo shows an alternative wiring with different cable lengths. The buttons are mapped completely differently here, so do not copy the connections from the photo. Use the table in [Button connections](#button-connections) instead.*
 
 1. Flash firmware onto board B. Follow [these instructions](https://gp2040-ce.info/installation/). Use the `AlpenmeisterTEv1` firmware, version 0.8.0 or newer, from the [GP2040-CE downloads page](https://gp2040-ce.info/downloads).
-2. Melt the heat inserts into the case: 6x M4 on the top, 6x M3 on the bottom and 8x M3 for the boards.
+2. Melt the heat inserts into the case: 6x M4 on the top, 6x M3 on the bottom and 6x M3 for the boards (2 per board). The case has 8 holes for the boards, but 2 of them are not needed: boards A and B have two holes right next to each other at the outer end, use only one of them.
 3. Put the logo, the OLED display and the Mini-XLR socket into the case.
 4. Solder the three connectors to the top side of board A if they were not assembled for you, then screw boards A, B and C into the case. Board A goes behind the aux panel, board B behind the logo and board C into the bottom part.
 5. Connect the boards, the OLED display and the Mini-XLR socket (see [Wiring](#wiring)).
