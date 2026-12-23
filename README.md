@@ -60,7 +60,7 @@ You can find the files necessary to order the PCBs in `pcb/`. Every folder conta
 
 If you want to use the hall effect buttons in your own case, have a look at the [kit board](#kit-board) instead.
 
-Ordering the PCBs will need some caution. If you want to order the boards please closely follow the instructions. You need to place a separate order for each board.
+Ordering the PCBs will need some caution. If you want to order the boards please closely follow the instructions. Each of the five boards is configured separately, then you can check out all of them together.
 
 ### How to Order the PCBs
 1. Go to JLCPCB.com
@@ -68,7 +68,8 @@ Ordering the PCBs will need some caution. If you want to order the boards please
 3. Click on "Add gerber file" and choose the gerber file of the board
 4. Use the default options (see reference at the end of these instructions), except those mentioned here:
     - PCB Color: choose your color, we would recommend black
-    - Surface Finish: HASL (LeadFree) or OSP. OSP worked very well on another board of mine, but I have not tested it with the TE v1 boards. It might not be available with PCBA Type "Economic". Do not store OSP boards for months before soldering, because the copper oxidizes and gets harder to solder
+    - Surface Finish: HASL (LeadFree) or OSP. OSP worked very well on another board of mine, but I have not tested it with the TE v1 boards. I ordered it with PCBA Type "Standard", it might not be available with "Economic". Do not store OSP boards for months before soldering, because the copper oxidizes and gets harder to solder
+    - PCB Qty: 15 for `button_24mm`, 5 for all other boards. This is enough for one controller
     - Confirm Production file: Yes
 5. Use the switch next to "PCB Assembly"
 6. Use the default options for PCB Assembly, except those mentioned here:
@@ -87,7 +88,8 @@ Ordering the PCBs will need some caution. If you want to order the boards please
 9. Click "Add BOM File" and choose the BOM file of the board, then click "Add CPL File" and choose the matching CPL file. Then click "Process BOM & CPL"
 10. You will then be presented with the components that are used on the board, they should be in stock and selected. Only then click "Next". Do not proceed if some are missing and you don't know what they do.
 11. You might then see a prompt saying "The system detects components that may be offset from the PCB, does it try to automatically align it?" (sic). Click "Cancel".
-12. You'll be in your cart. Select the PCB we just configured and then go through the "Secure Checkout"
+12. Click "Save to Cart". Then repeat steps 2 to 12 until `board_A`, `board_B`, `board_C`, `button_24mm` and `button_30mm` are all in your cart. Every board has its own gerber, BOM and CPL file
+13. Select all five boards in your cart and go through the "Secure Checkout" once, so you only pay shipping once
 
 Please bear in mind: Do this at your own risk. It is your own responsibility to do the ordering process. We are not responsible for any mistakes in this instruction, as the actual ordering process might change at any time.
 <details><summary>Click to see default options for reference</summary>
