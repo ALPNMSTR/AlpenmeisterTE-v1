@@ -282,7 +282,7 @@ All files are provided as they are, without any warranty. You build and use this
 
 ## Credits
 
-The button PCBs (`pcb/button_24mm` and `pcb/button_30mm`) are based on [OSBMX-HE](https://github.com/InfraredAces/GP2040-CE-projects/tree/main/OSBMX-HE) by [InfraredAces](https://github.com/InfraredAces). The rights to the original design remain with InfraredAces.
+The button PCBs (`pcb/button_24mm` and `pcb/button_30mm`) are based on [OSBMX-HE](https://github.com/InfraredAces/GP2040-CE-projects/tree/main/OSBMX-HE) by [InfraredAces](https://github.com/InfraredAces) and used with permission. The rights to the original design remain with InfraredAces.
 
 ## Contact
 
