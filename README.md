@@ -33,7 +33,7 @@ You can find the files you need to print in `stls_to_print/`:
 * 1x `AlpenmeisterTEv1_frame.stl`: the case
 * 1x `AlpenmeisterTEv1_logo.stl`: the logo inlay, print this in a translucent material if you want it to light up
 
-The case is a single piece of 350mm x 230mm x 20mm, so you'll need a large printer. The original case is printed in PLA.
+The case is a single piece of 350mm x 230mm x 20mm, so you'll need a large printer. I recommend PLA for stiffness. If the case has to take more mechanical stress, PETG is the better choice.
 
 The files for the acrylic panels are in `acrylic/`. The buttons are mounted in the top panel, which has two layers:
 
