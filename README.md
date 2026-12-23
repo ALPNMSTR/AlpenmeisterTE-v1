@@ -5,8 +5,8 @@ also known as Alpenmeister TE - Tournament Edition
 ![Tilted view of the same leverless controller.](pictures/alpenmeisterTEv1_tilt.jpg)
 ![The controller in the dark with illuminated buttons, logo and case.](pictures/alpenmeisterTEv1_lighting.jpg)
 
-Alpenmeister TE v1 Controller is licensed under [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/)  
-Free to build and modify for personal use. If you want to sell this design, please contact me.
+Alpenmeister TE v1 Controller © 2025-2026 by Alpenmeister is licensed under [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/)  
+Free to build, modify and share for non-commercial use. Commercial use needs my written permission, see [Licensing](#licensing).
 
 The goal here was to build the perfect companion for any tournament setting: a controller sized for lap play, with adjustable hall effect arcade buttons and clever little details for carrying it around between sets. The USB cable wraps around the hooks on the case, so there is no need to unplug it, and a shoulder strap can be attached to the corners.
 
@@ -267,8 +267,22 @@ It uses the same pins as the controller, so you can start with the `Alpenmeister
 
 ## Licensing
 
-Alpenmeister TE v1 Controller is licensed under [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/)  
-Free to build and modify for personal use. If you want to sell this design, please contact me.
+Alpenmeister TE v1 Controller © 2025-2026 by Alpenmeister is licensed under [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/). You can find the full text in [LICENSE](LICENSE).
+
+This is a short summary, only the license text itself is binding:
+
+* You may build, modify and share this design for non-commercial purposes.
+* Please give credit: name Alpenmeister, link to this repository and to the license, and mention your changes.
+
+**Commercial use is not covered by this license and needs my written permission in advance.** This includes selling the files, PCBs, parts, kits or complete controllers based on this design, modified or not, as well as building them for others for payment. If you are interested, please [contact me](#contact).
+
+The Alpenmeister name and logo are not part of the license. Please do not present your own builds as official Alpenmeister products.
+
+All files are provided as they are, without any warranty. You build and use this controller at your own risk.
+
+## Credits
+
+The button PCBs (`pcb/button_24mm` and `pcb/button_30mm`) are based on [OSBMX-HE](https://github.com/InfraredAces/GP2040-CE-projects/tree/main/OSBMX-HE) by [InfraredAces](https://github.com/InfraredAces). The rights to the original design remain with InfraredAces.
 
 ## Contact
 
