@@ -221,6 +221,8 @@ The LED data line runs from button to button, so an empty connector interrupts i
 
 ![Drawing of the cable routing seen from the back. All button cables meet in the center and run as one bundle between L2 and Up to board C.](pictures/alpenmeisterTEv1_cable_routing.png)
 
+*This drawing and the cable lengths below are calculated from the design files and have not been tested in a real build. No guarantee that they fit.*
+
 All button cables meet in the center below L1 and run as one bundle between L2 and Up to board C.
 
 | Buttons | Best length | With 20cm and 30cm cables only |
@@ -230,7 +232,7 @@ All button cables meet in the center below L1 and run as one bundle between L2 a
 | B2, B3, B4, R2, Right, Down | 25cm | 30cm |
 | L3, Left, R1, R3 | 30cm | 30cm |
 
-* The lengths are calculated from the design files. R1 is the tightest one and may need a longer cable, so check it before you bundle the cables.
+* R1 is the tightest one and may need a longer cable, so check it before you bundle the cables.
 * Every cable has 5 wires. Use thin cables with a wire diameter of 1.3mm or less, because there are only about 5mm between the plugs on board C and the bottom panel.
 * Turn the button PCBs so that their connectors face the center.
 * Connect the upper row on board C first (CN9 to CN15), then the lower row (CN1 to CN7). Bend the cables flat towards the window and do not bundle them on top of the board.
@@ -239,6 +241,8 @@ All button cables meet in the center below L1 and run as one bundle between L2 a
 ## Assembly
 
 ![Back view of the controller, showing the boards at the top, the hall effect board at the bottom and the button cables.](pictures/alpenmeisterTEv1_back.jpg)
+
+*This photo shows an alternative wiring with different cable lengths. The buttons are mapped completely differently here, so do not copy the connections from the photo. Use the table in [Wiring](#wiring) instead.*
 
 1. Flash firmware onto board B. Follow [these instructions](https://gp2040-ce.info/installation/). Use the `AlpenmeisterTEv1` firmware, version 0.8.0 or newer, from the [GP2040-CE downloads page](https://gp2040-ce.info/downloads).
 2. Melt the heat inserts into the case: 6x M4 on the top, 6x M3 on the bottom and 8x M3 for the boards.
