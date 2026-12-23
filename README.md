@@ -299,5 +299,5 @@ The button PCBs (`pcb/button_24mm` and `pcb/button_30mm`) are based on [OSBMX-HE
 
 ## Contact
 
-You can find me (@alpen.meister) on the [Open Stick Community Discord](https://discord.gg/JqK6K5tu).
+You can find me (@ALPNMSTR) on the [Open Stick Community Discord](https://discord.gg/JqK6K5tu).
 Or on [Alpenmeister.com](https://alpenmeister.com/en/)
