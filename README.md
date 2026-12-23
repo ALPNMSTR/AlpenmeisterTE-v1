@@ -1,1 +1,261 @@
-# AlpenmeisterTE-v1
+# Alpenmeister TE v1 Controller
+also known as Alpenmeister TE - Tournament Edition
+
+![Front view of a leverless controller with a black case, a clear acrylic cover and transparent hall effect buttons.](pictures/alpenmeisterTEv1_front.jpg)
+![Tilted view of the same leverless controller.](pictures/alpenmeisterTEv1_tilt.jpg)
+![The controller in the dark with illuminated buttons, logo and case.](pictures/alpenmeisterTEv1_lighting.jpg)
+
+Alpenmeister TE v1 Controller is licensed under [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/)  
+Free to build and modify for personal use. If you want to sell this design, please contact me.
+
+The goal here was to build the perfect companion for any tournament setting: a controller sized for lap play, with adjustable hall effect arcade buttons and clever little details for carrying it around between sets. The USB cable wraps around the hooks on the case, so there is no need to unplug it, and a shoulder strap can be attached to the corners.
+
+It comes with acrylic panels on the top and bottom, so you can put in your favorite artwork. The buttons are standard arcade sizes (24mm and 30mm) with custom PCBs and Gateron Moonlight HE switches, and you can adjust their sensitivity from hair trigger to full press. The layout is a reduced [Butterfly Layout](https://github.com/ALPNMSTR/ButterflyLayout) with 14 buttons.
+
+## Features
+
+* 14 illuminated hall effect buttons (3x 30mm, 11x 24mm)
+* Aux panel with start, select, home and touchpad buttons, a full dpad and additional L3/R3 buttons
+* Mechanical lockout switch for the aux panel
+* Angled OLED display
+* Illuminated logo and player 1/2 LEDs
+* Internal USB host connector for an authentication dongle
+* Terminals for regular arcade buttons
+* Mini-XLR connector for the USB cable
+* 350 x 230 x 30 mm (37 mm with buttons), about 1.2 kg
+
+The pictures show the pre-production model. It has a plug in place of the 14th button.
+
+## Case Files
+
+You can find the files you need to print in `stls_to_print/`:
+
+* 1x `AlpenmeisterTEv1_frame.stl`: the case
+* 1x `AlpenmeisterTEv1_logo.stl`: the logo inlay, print this in a translucent material if you want it to light up
+
+The case is a single piece of 350mm x 230mm x 20mm, so you'll need a large printer. The original case is printed in PLA.
+
+The files for the acrylic panels are in `acrylic/`. The buttons are mounted in the top panel, which has two layers:
+
+* 1x `AlpenmeisterTEv1_top_outer_3mm.dxf`: outer layer, 3mm, with 24mm and 30mm button holes
+* 1x `AlpenmeisterTEv1_top_inner_2mm.dxf`: inner layer, 2mm, with larger holes that leave space for the button clips
+* TODO: bottom panel
+
+## PCB Files
+
+You can find the files necessary to order the PCBs in `pcb/`. Every folder contains a gerber, a BOM and a CPL file. For one controller you'll need:
+
+| Quantity | Folder | Revision | Description |
+| --- | --- | --- | --- |
+| 1x | `board_A` | 1.2 | Aux panel with the small buttons and the lockout switch |
+| 1x | `board_B` | 1.21 | Main board with RP2040, case LEDs, screw terminals and USB host port |
+| 1x | `board_C` | 1.2 | Hall effect board with the button connectors |
+| 11x | `button_24mm` | 1 | PCB for the 24mm buttons |
+| 3x | `button_30mm` | 1 | PCB for the 30mm buttons |
+
+![The three controller boards A, B and C.](pictures/alpenmeisterTEv1_boards.png)
+
+If you want to use the hall effect buttons in your own case, have a look at the [kit board](#kit-board) instead.
+
+Ordering the PCBs will need some caution. If you want to order the boards please closely follow the instructions. You need to place a separate order for each board.
+
+### How to Order the PCBs
+1. Go to JLCPCB.com
+2. Click on "Order now"
+3. Click on "Add gerber file" and choose the gerber file of the board
+4. Use the default options (see reference at the end of these instructions), except those mentioned here:
+    - PCB Color: choose your color, we would recommend black
+    - Surface Finish: HASL, we would recommend LeadFree
+    - Confirm Production file: Yes
+5. Use the switch next to "PCB Assembly"
+6. Use the default options for PCB Assembly, except those mentioned here:
+
+    - **Confirm Parts Placement: Yes  
+       THIS IS IMPORTANT, JLCPCB will make a production file to match the files we provide, please check if all components are where they should be**
+    - Assembly Side: Top Side for all boards except board A. Board A has its connectors on the top and its buttons on the bottom
+    - PCBA Qty: Choose the same amount as PCB Qty
+    - Advanced Options: don't touch and leave as defaults
+
+7. Click "Next"
+8. Click "Next"
+9. Click "Add BOM File" and choose the BOM file of the board, then click "Add CPL File" and choose the matching CPL file. Then click "Process BOM & CPL"
+10. You will then be presented with the components that are used on the board, they should be in stock and selected. Only then click "Next". Do not proceed if some are missing and you don't know what they do.
+11. You might then see a prompt saying "The system detects components that may be offset from the PCB, does it try to automatically align it?" (sic). Click "Cancel".
+12. You'll be in your cart. Select the PCB we just configured and then go through the "Secure Checkout"
+
+Please bear in mind: Do this at your own risk. It is your own responsibility to do the ordering process. We are not responsible for any mistakes in this instruction, as the actual ordering process might change at any time.
+<details><summary>Click to see default options for reference</summary>
+
+    PCB: 
+    - Base Material: FR-4
+    - Layers: 2
+    - Dimensions: do not touch
+    - PCB Qty: 5 is minimum
+    - Product Type: Industrial/Consumer electronics
+    - Different Design: 1
+    - Delivery Format: Single PCB
+    - PCB Thickness: 1.6mm
+    - Silkscreen: White
+    - Outer Copper Weight: 1oz
+    - Via Covering: Tented
+    - Min via hole size/diameter 0.3mm
+    - Board Outline Tolerance: +/-0.2mm
+    - Mark on PCB: Remove Mark
+    - Electrical Test: Flying Probe Fully Test
+    - Gold Fingers: No
+    - Castellated Holes: No
+    - Edge Plating: No
+    PCB Assembly:
+    - PCBA Type: Economic
+    - Assembly Side: Top Side (except board A)
+    - Tooling holes: Added by JLCPCB
+    - Parts Selection: By Customer
+</details>
+
+## Additional Hardware
+
+You'll need some other hardware to assemble the whole controller:
+* 14x Gateron Moonlight HE switches
+* 3x 30mm and 11x 24mm button housings (TODO: source)
+* 14x 5-pin JST PH 2.0mm cables for the buttons (see [Cable routing](#cable-routing) for the lengths)
+* 2x 5-pin JST PH 2.0mm cables, 30cm, to connect board B and board C
+* 3x 4-pin JST PH 2.0mm cables, 20cm, to connect board A and board B
+* 1x I2C OLED display with a 4-pin JST PH 2.0mm cable (TODO: size and type)
+* 1x 4-pin Mini-XLR socket with a 4-pin JST PH 2.0mm plug
+* 1x 4-pin Mini-XLR to USB-A cable
+* TODO: screws and heat inserts
+* 2x jumpers, 2.0mm pitch, for the empty button connectors
+* Zip ties
+* optional: shoulder strap
+* optional: authentication dongle
+
+## Wiring
+
+**Please check the polarity of every cable with a multimeter before you connect it. JST PH cables are sold with both pin orders and a wrong cable will put 5V on the wrong pin and can destroy the boards.** Pin 1 is marked on the boards.
+
+All JST PH cables between the boards and buttons connect pin 1 to pin 1, pin 2 to pin 2 and so on. Shops usually call this "reverse" or "opposite" direction. This applies to the controller and the kit board.
+
+### Between the boards
+
+| Board B | connects to | Pins 1 to 5 |
+| --- | --- | --- |
+| CN40 (AUX1) | board A, CN44 (AUX1) | Start, Home, Select, Touch |
+| CN42 (AUX2) | board A, CN46 (AUX2) | Up, Left, Down, Right |
+| CN41 (AUX3) | board A, CN45 (AUX3) | GND, not connected, R3, L3 |
+| CN27 (MUXCN1) | board C, CN25 (MUXCN1) | ADC0, ADC1, ADC2, LED data out, LED data return |
+| CN28 (MUXCN2) | board C, CN26 (MUXCN2) | GND, +5V, S2, S1, S0 |
+| CN37 (OLED) | OLED display | SDA, SCK, +5V, GND |
+| CN39 (USB_MAIN) | Mini-XLR socket | D-, D+, +5V, GND |
+
+### Mini-XLR
+
+| Mini-XLR pin | Signal | USB cable color |
+| --- | --- | --- |
+| 1 | D- | white |
+| 2 | GND | black |
+| 3 | D+ | green |
+| 4 | +5V | red |
+
+### Button cables
+
+The pin order is the same on the button PCBs, board C and the kit board.
+
+| Pin | Signal |
+| --- | --- |
+| 1 | GND |
+| 2 | Hall sensor |
+| 3 | LED data in |
+| 4 | LED data out |
+| 5 | +5V |
+
+### Button connections
+
+The firmware expects the buttons on these channels. Channel 7 and 15 stay empty.
+
+| Channel | Connector | Label on board C | Button | PS | Xbox |
+| --- | --- | --- | --- | --- | --- |
+| 0 | CN1 | MUX0 CH0 | Up | Up | Up |
+| 1 | CN2 | MUX0 CH1 | B3 | Square | X |
+| 2 | CN3 | MUX0 CH2 | B2 | Circle | B |
+| 3 | CN4 | MUX0 CH3 | B1 | Cross | A |
+| 4 | CN5 | MUX0 CH4 | R3 | R3 | RS |
+| 5 | CN6 | MUX0 CH5 | Left | Left | Left |
+| 6 | CN7 | MUX0 CH6 | R1 | R1 | RB |
+| 7 | CN8 | MUX0 CH7 | - | - | - |
+| 8 | CN9 | MUX1 CH0 | L2 | L2 | LT |
+| 9 | CN10 | MUX1 CH1 | Down | Down | Down |
+| 10 | CN11 | MUX1 CH2 | R2 | R2 | RT |
+| 11 | CN12 | MUX1 CH3 | B4 | Triangle | Y |
+| 12 | CN13 | MUX1 CH4 | L3 | L3 | LS |
+| 13 | CN14 | MUX1 CH5 | Right | Right | Right |
+| 14 | CN15 | MUX1 CH6 | L1 | L1 | LB |
+| 15 | CN16 | MUX1 CH7 | - | - | - |
+
+The LED data line runs from button to button, so an empty connector interrupts it. Put a jumper on pins 3 and 4 ("LED data in" and "LED data out") of CN8 and CN16 to pass the signal on. Set the switch SW22 so that it bypasses the unused connectors CN17 to CN24. Otherwise the remaining button LEDs and all case LEDs stay dark.
+
+### Cable routing
+
+![Drawing of the cable routing seen from the back. All button cables meet in the center and run as one bundle between L2 and Up to board C.](pictures/alpenmeisterTEv1_cable_routing.png)
+
+All button cables meet in the center below L1 and run as one bundle between L2 and Up to board C.
+
+| Buttons | Best length | With 20cm and 30cm cables only |
+| --- | --- | --- |
+| Up, L2 | 15cm | 20cm |
+| B1, L1 | 20cm | 20cm |
+| B2, B3, B4, R2, Right, Down | 25cm | 30cm |
+| L3, Left, R1, R3 | 30cm | 30cm |
+
+* The lengths are calculated from the design files. R1 is the tightest one, so check it before you bundle the cables.
+* Every cable has 5 wires. Use thin cables with a wire diameter of 1.3mm or less, because there are only about 5mm between the plugs on board C and the bottom panel.
+* Turn the button PCBs so that their connectors face the center.
+* Connect the upper row on board C first (CN9 to CN15), then the lower row (CN1 to CN7). Bend the cables flat towards the window and do not bundle them on top of the board.
+* Fold spare cable inside the bundle between L2 and board C, then cover the bundle with a braided sleeve or fabric tape.
+
+## Assembly
+
+![Back view of the controller, showing the boards at the top, the hall effect board at the bottom and the button cables.](pictures/alpenmeisterTEv1_back.jpg)
+
+1. Flash firmware onto board B. Follow [these instructions](https://gp2040-ce.info/installation/). Use the `AlpenmeisterTEv1` firmware, version 0.8.0 or newer, from the [GP2040-CE downloads page](https://gp2040-ce.info/downloads).
+2. Insert heat inserts into the case.
+3. Put the logo, the OLED display and the Mini-XLR socket into the case.
+4. Screw boards A, B and C into the case. Board A goes behind the aux panel, board B behind the logo and board C into the bottom part.
+5. Connect the boards, the OLED display and the Mini-XLR socket (see [Wiring](#wiring)).
+6. Put the switches and button PCBs into the button housings.
+7. Put the top acrylic panel, with the optional artwork underneath, onto the case and insert the buttons.
+8. Connect each button to its channel on board C, put the jumpers on CN8 and CN16 and set SW22.
+9. Route the cables and tie them together with zip ties (see [Cable routing](#cable-routing)).
+10. optional: Connect the authentication dongle to the USB host port on board B.
+11. Connect the controller to a PC and test all buttons and LEDs.
+12. Put on the bottom acrylic panel and screw it together.
+13. Enjoy.
+
+## Kit Board
+
+![The kit board with labels for its connectors.](pictures/alpenmeisterTEv1_kit.jpg)
+
+The kit board (`pcb/kit`, revision 1.0) is a universal board for your own builds. It has the same footprint as an Advanced Breakout Board or a Brook Fighting Board and combines the functions of boards B and C:
+
+* 16 connectors for hall effect buttons
+* Screw terminals for regular arcade buttons
+* USB-B and USB-C ports, connect only one of them to your console or PC
+* USB-A host port for authentication dongles
+* OLED connector (SDA, SCK, +5V, GND)
+* Web config, reset and bootsel buttons
+
+It uses the same pins as the controller, so you can start with the `AlpenmeisterTEv1` firmware. Assign your buttons to the hall effect channels and adjust the LEDs in the web configurator. The table on the board shows the multiplexer and channel of every connector. It uses the same [button cables](#button-cables) as the controller. If you leave a connector empty between two buttons, put a jumper on its pins 3 and 4.
+
+## Details
+
+![Shoulder strap, corner loops and angled OLED display.](pictures/alpenmeisterTEv1_details_strap_oled.jpg)
+![Cable hooks, aux panel and Mini-XLR connector.](pictures/alpenmeisterTEv1_details_cable_aux.jpg)
+
+## Licensing
+
+Alpenmeister TE v1 Controller is licensed under [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/)  
+Free to build and modify for personal use. If you want to sell this design, please contact me.
+
+## Contact
+
+You can find me (@alpen.meister) on the [Open Stick Community Discord](https://discord.gg/JqK6K5tu).
+Or on [Alpenmeister.com](https://alpenmeister.com/en/)
