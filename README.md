@@ -68,7 +68,7 @@ Ordering the PCBs will need some caution. If you want to order the boards please
 3. Click on "Add gerber file" and choose the gerber file of the board
 4. Use the default options (see reference at the end of these instructions), except those mentioned here:
     - PCB Color: choose your color, we would recommend black
-    - Surface Finish: HASL, we would recommend LeadFree
+    - Surface Finish: OSP or HASL (LeadFree). OSP worked very well on another board of mine, but I have not tested it with the TE v1 boards. OSP boards should be soldered within about three months, so choose it only if you order them with PCB Assembly
     - Confirm Production file: Yes
 5. Use the switch next to "PCB Assembly"
 6. Use the default options for PCB Assembly, except those mentioned here:
