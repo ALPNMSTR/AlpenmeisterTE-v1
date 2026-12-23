@@ -68,14 +68,17 @@ Ordering the PCBs will need some caution. If you want to order the boards please
 3. Click on "Add gerber file" and choose the gerber file of the board
 4. Use the default options (see reference at the end of these instructions), except those mentioned here:
     - PCB Color: choose your color, we would recommend black
-    - Surface Finish: OSP or HASL (LeadFree). OSP worked very well on another board of mine, but I have not tested it with the TE v1 boards. OSP boards should be soldered within about three months, so choose it only if you order them with PCB Assembly
+    - Surface Finish: HASL (LeadFree) or OSP. OSP worked very well on another board of mine, but I have not tested it with the TE v1 boards. It might not be available with PCBA Type "Economic". Do not store OSP boards for months before soldering, because the copper oxidizes and gets harder to solder
     - Confirm Production file: Yes
 5. Use the switch next to "PCB Assembly"
 6. Use the default options for PCB Assembly, except those mentioned here:
 
     - **Confirm Parts Placement: Yes  
        THIS IS IMPORTANT, JLCPCB will make a production file to match the files we provide, please check if all components are where they should be**
-    - Assembly Side: Top Side for all boards except board A. Board A has its connectors on the top and its buttons on the bottom
+    - Assembly Side: Top Side for all boards except board A
+    - Board A has parts on both sides, the small buttons and the lockout switch on the bottom and the three connectors on the top. You have two options:
+        - Without any soldering: choose Both Sides. This needs PCBA Type "Standard", which costs more
+        - With a little soldering: choose Bottom Side, so the buttons and the switch are assembled for you, and solder the three connectors yourself. This is what I recommend, because I find the connectors easier to solder than the buttons
     - PCBA Qty: Choose the same amount as PCB Qty
     - Advanced Options: don't touch and leave as defaults
 
@@ -110,7 +113,7 @@ Please bear in mind: Do this at your own risk. It is your own responsibility to 
     - Edge Plating: No
     PCB Assembly:
     - PCBA Type: Economic
-    - Assembly Side: Top Side (except board A)
+    - Assembly Side: Top Side (except board A, see above)
     - Tooling holes: Added by JLCPCB
     - Parts Selection: By Customer
 </details>
@@ -234,7 +237,7 @@ All button cables meet in the center below L1 and run as one bundle between L2 a
 1. Flash firmware onto board B. Follow [these instructions](https://gp2040-ce.info/installation/). Use the `AlpenmeisterTEv1` firmware, version 0.8.0 or newer, from the [GP2040-CE downloads page](https://gp2040-ce.info/downloads).
 2. Melt the heat inserts into the case: 6x M4 on the top, 6x M3 on the bottom and 8x M3 for the boards.
 3. Put the logo, the OLED display and the Mini-XLR socket into the case.
-4. Screw boards A, B and C into the case. Board A goes behind the aux panel, board B behind the logo and board C into the bottom part.
+4. Solder the three connectors to the top side of board A if they were not assembled for you, then screw boards A, B and C into the case. Board A goes behind the aux panel, board B behind the logo and board C into the bottom part.
 5. Connect the boards, the OLED display and the Mini-XLR socket (see [Wiring](#wiring)).
 6. Put the switches and button PCBs into the button housings and fix the PCBs with the small screws.
 7. Put the top acrylic panel, with the optional artwork underneath, onto the case and insert the buttons.
