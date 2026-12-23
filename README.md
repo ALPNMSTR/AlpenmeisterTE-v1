@@ -39,7 +39,10 @@ The files for the acrylic panels are in `acrylic/`. The buttons are mounted in t
 
 * 1x `AlpenmeisterTEv1_top_outer_3mm.dxf`: outer layer, 3mm, with 24mm and 30mm button holes
 * 1x `AlpenmeisterTEv1_top_inner_2mm.dxf`: inner layer, 2mm, with larger holes that leave space for the button clips
-* TODO: bottom panel
+
+The bottom panel has two identical layers:
+
+* 2x `AlpenmeisterTEv1_bottom_2mm.dxf`: 2mm
 
 ## PCB Files
 
@@ -117,20 +120,22 @@ Please bear in mind: Do this at your own risk. It is your own responsibility to 
 You'll need some other hardware to assemble the whole controller:
 * 14x Gateron Moonlight HE switches
 * 3x 30mm and 11x 24mm SiTong button housings: round, snap-in, for full size MX switches (not low profile)
-* TODO: screws for the button housings (they are included if you buy complete SiTong buttons with switches)
+* Pointed flat head screws to fix the button PCBs in the housings: 6x M2.3x5 for the 30mm buttons and 22x M1.8x5 for the 24mm buttons. They are included if you buy complete SiTong buttons with switches
 * 14x 5-pin JST PH 2.0mm cables for the buttons (see [Cable routing](#cable-routing) for the lengths)
 * 2x 5-pin JST PH 2.0mm cables, 30cm, to connect board B and board C
 * 3x 4-pin JST PH 2.0mm cables, 20cm, to connect board A and board B
 * 1x 0.96" I2C OLED display, 128x64 ([example](https://de.aliexpress.com/item/1005006365881525.html)), with a 4-pin JST PH 2.0mm cable. Get the larger version, about 27mm wide with 23.5mm between the mounting holes. There is also a smaller one that does not fit
 * 1x 4-pin male Mini-XLR panel socket ([example](https://de.aliexpress.com/item/1005004536975732.html)) with a 4-pin JST PH 2.0mm plug
 * 1x 4-pin Mini-XLR to USB-A cable
-* Screws and heat inserts, the hole sizes are measured in the case file:
+* Screws and heat inserts for the case ([example for the inserts](https://de.aliexpress.com/item/1005005999396008.html)):
 
 | Where | Screws | Heat inserts | Hole in the case |
 | --- | --- | --- | --- |
-| Top panel | 6x M4x10 (M4x12 is too long) | 6x M4, 6mm long or shorter | 4.6mm wide, 6mm deep |
-| Bottom panel | 6x M3x8 | 6x M3, 7mm long or shorter | 3.8mm wide, 7mm deep |
-| Boards A, B and C | TODO | 8x M3, 4mm long or shorter | 3.8mm wide, 4mm deep |
+| Top panel (3mm + 2mm) | 6x M4x10 | 6x M4, 5mm outer diameter, up to 5mm long | 4.6mm wide, 6mm deep |
+| Bottom panel (2mm + 2mm) | 6x M3x8 | 6x M3, 4mm outer diameter, 3mm long | 3.8mm wide, 7mm deep |
+| Boards A, B and C (1.6mm) | 8x M3x5 | 8x M3, 4mm outer diameter, 3mm long | 3.8mm wide, 4mm deep |
+
+Do not use longer screws. The inserts push melted plastic to the bottom of the holes, so there is less space than the hole depth suggests.
 
 You will also need:
 
@@ -216,7 +221,7 @@ All button cables meet in the center below L1 and run as one bundle between L2 a
 | B2, B3, B4, R2, Right, Down | 25cm | 30cm |
 | L3, Left, R1, R3 | 30cm | 30cm |
 
-* The lengths are calculated from the design files. R1 is the tightest one, so check it before you bundle the cables.
+* The lengths are calculated from the design files. R1 is the tightest one and may need a longer cable, so check it before you bundle the cables.
 * Every cable has 5 wires. Use thin cables with a wire diameter of 1.3mm or less, because there are only about 5mm between the plugs on board C and the bottom panel.
 * Turn the button PCBs so that their connectors face the center.
 * Connect the upper row on board C first (CN9 to CN15), then the lower row (CN1 to CN7). Bend the cables flat towards the window and do not bundle them on top of the board.
@@ -227,17 +232,17 @@ All button cables meet in the center below L1 and run as one bundle between L2 a
 ![Back view of the controller, showing the boards at the top, the hall effect board at the bottom and the button cables.](pictures/alpenmeisterTEv1_back.jpg)
 
 1. Flash firmware onto board B. Follow [these instructions](https://gp2040-ce.info/installation/). Use the `AlpenmeisterTEv1` firmware, version 0.8.0 or newer, from the [GP2040-CE downloads page](https://gp2040-ce.info/downloads).
-2. Insert heat inserts into the case.
+2. Melt the heat inserts into the case: 6x M4 on the top, 6x M3 on the bottom and 8x M3 for the boards.
 3. Put the logo, the OLED display and the Mini-XLR socket into the case.
 4. Screw boards A, B and C into the case. Board A goes behind the aux panel, board B behind the logo and board C into the bottom part.
 5. Connect the boards, the OLED display and the Mini-XLR socket (see [Wiring](#wiring)).
-6. Put the switches and button PCBs into the button housings.
+6. Put the switches and button PCBs into the button housings and fix the PCBs with the small screws.
 7. Put the top acrylic panel, with the optional artwork underneath, onto the case and insert the buttons.
 8. Connect each button to its channel on board C, put the jumpers on CN8 and CN16 and set SW22.
 9. Route the cables and tie them together with zip ties (see [Cable routing](#cable-routing)).
 10. optional: Connect the authentication dongle to the USB host port on board B.
 11. Connect the controller to a PC and test all buttons and LEDs.
-12. Put on the bottom acrylic panel and screw it together.
+12. Put on both layers of the bottom acrylic panel and screw them on.
 13. Enjoy.
 
 ## Kit Board
