@@ -35,6 +35,8 @@ You can find the files you need to print in `stls_to_print/`:
 
 The case is a single piece of 350mm x 230mm x 20mm, so you'll need a large printer that can use the full 350mm. I recommend PLA for stiffness. If the case has to take more mechanical stress, PETG is the better choice.
 
+Print the case with the largest flat side, the front, facing down. I use organic (tree) supports that only start from the build plate. You should get supports at the mounts for the shoulder strap, at the hole for the Mini-XLR socket and at the overhang of the display.
+
 The files for the acrylic panels are in `acrylic/`. You can send them to a laser cutting service. The buttons are mounted in the top panel, which has two layers:
 
 * 1x `AlpenmeisterTEv1_top_outer_3mm.dxf`: outer layer, 3mm, with 24mm and 30mm button holes
@@ -80,7 +82,7 @@ Ordering the PCBs will need some caution. If you want to order the boards please
     - Board A has parts on both sides, the small buttons and the lockout switch on the bottom and the three connectors on the top. You have two options:
         - Without any soldering: choose Both Sides. This needs PCBA Type "Standard", which costs more
         - With a little soldering: choose Bottom Side, so the buttons and the switch are assembled for you, and solder the three connectors yourself. This is what I recommend, because I find the connectors easier to solder than the buttons
-    - PCBA Qty: Choose the same amount as PCB Qty
+    - PCBA Qty: 2 for `board_A`, `board_B` and `board_C`. You only need one of each, but 2 is the minimum. Choose 15 for `button_24mm` and 5 for `button_30mm`, because you need 11 and 3 of them
     - Advanced Options: don't touch and leave as defaults
 
 7. Click "Next"
@@ -140,6 +142,10 @@ You'll need some other hardware to assemble the whole controller:
 | Top panel (3mm + 2mm) | 6x M4x10 | 6x M4, 5mm outer diameter, up to 5mm long | 4.6mm wide, 6mm deep |
 | Bottom panel (2mm + 2mm) | 6x M3x8 | 6x M3, 4mm outer diameter, 3mm long | 3.8mm wide, 7mm deep |
 | Boards A, B and C (1.6mm) | 6x M3x5 | 6x M3, 4mm outer diameter, 3mm long | 3.8mm wide, 4mm deep |
+
+Use screws with a flat underside of the head for the acrylic panels and the boards, no countersunk screws. The hex socket screws in the pictures are only a matter of taste.
+
+You'll also need 2x M2.3x4 self-tapping screws for plastic, pointed and with a flat underside of the head, to fix the display. They go directly into the case without heat inserts. The holes are 2mm wide and 2.9mm deep. Check that the screws fit through the holes of your display.
 
 Do not use longer screws. The inserts push melted plastic to the bottom of the holes, so there is less space than the hole depth suggests.
 
@@ -267,7 +273,7 @@ All button cables meet in the center below L1 and run as one bundle between L2 a
 
 1. Flash firmware onto board B. Follow [these instructions](https://gp2040-ce.info/installation/). Use the `AlpenmeisterTEv1` firmware, version 0.8.0 or newer, from the [GP2040-CE downloads page](https://gp2040-ce.info/downloads). Connect the USB-C port of board B to your PC, hold the BOOTSEL button and press RESET. A new drive appears, copy the firmware file onto it. **Only use the USB-C port while the Mini-XLR cable is not connected, never use both at the same time.**
 2. Melt the heat inserts into the case: 6x M4 on the top, 6x M3 on the bottom and 6x M3 for the boards (2 per board). The case has 8 holes for the boards, but 2 of them are not needed: boards A and B have two holes right next to each other at the outer end, use only one of them.
-3. Put the logo, the OLED display and the Mini-XLR socket into the case.
+3. Press the logo into the case, it is held by clamping. Fix the OLED display with the two small screws and tighten them only slightly, they cut into the plastic. Then put the Mini-XLR socket into its hole and tighten the nut.
 4. Solder the three connectors to the top side of board A if they were not assembled for you. The pins are not in the middle of the connector, so turn it until it fills the white outline on the board. Then screw boards A, B and C into the case. Board A goes behind the aux panel, board B behind the logo and board C into the bottom part.
 5. Connect the boards, the OLED display and the Mini-XLR socket (see [Wiring](#wiring)).
 6. Put the switches and button PCBs into the button housings and fix the PCBs with the small screws.
