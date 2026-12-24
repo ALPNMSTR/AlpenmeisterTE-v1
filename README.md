@@ -1,5 +1,5 @@
 # Alpenmeister TE v1 Controller
-also known as Alpenmeister TE - Tournament Edition
+also known as Alpenmeister Tournament Edition
 
 ![Front view of a leverless controller with a black case, a clear acrylic cover and transparent hall effect buttons.](pictures/alpenmeisterTEv1_front.jpg)
 ![Tilted view of the same leverless controller.](pictures/alpenmeisterTEv1_tilt.jpg)
