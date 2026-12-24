@@ -190,6 +190,10 @@ All JST PH cables between the boards and buttons connect pin 1 to pin 1, pin 2 t
 | 3 | D+ | green | 2 |
 | 4 | +5V | red | 3 |
 
+![Drawing of the female Mini-XLR plug with the notch at the top: D+ green on the left, D- white on the right, +5V red in the center, GND black at the bottom.](pictures/alpenmeisterTEv1_mini_xlr.png)
+
+*The female Mini-XLR plug of the cable, seen from the front with the notch at the top. When you solder the plug you look at its back, where left and right are swapped. The back of the male panel socket in the case has the same order as this drawing.*
+
 **The pin order of the Mini-XLR socket and the JST plug is not the same, so do not connect them 1 to 1.** This is the order on board B:
 
 ![Drawing of the USB_MAIN connector CN39 on board B with the wires from left to right: GND black, +5V red, D+ green, D- white.](pictures/alpenmeisterTEv1_usb_connector.png)
@@ -201,7 +205,7 @@ All JST PH cables between the boards and buttons connect pin 1 to pin 1, pin 2 t
 3. Solder the other ends to the Mini-XLR socket. Use the pin numbers printed on the socket.
 4. Check all four connections with a multimeter before you plug it into board B. Swapping +5V and GND can destroy the board.
 
-The USB cable is custom made. You need a USB-A cable with an open end and a 4-pin female Mini-XLR plug. Check every pin with a multimeter before you connect it to a PC or console.
+The USB cable is custom made. You need a USB-A cable with an open end and a 4-pin female Mini-XLR plug. Leave the shield of the cable unconnected at the Mini-XLR plug. Check every pin with a multimeter before you connect it to a PC or console.
 
 **Alternative (not tested, at your own risk):** 4-pin GX12 connectors should fit into the same hole. The hole in the case is 12mm wide and the wall is 5mm thick. You need a GX12-4 panel socket and a matching plug for the cable. Use the same signals on both ends, the pin numbers of the table above only apply to Mini-XLR. Do not get GX16, it is too large.
 
@@ -242,7 +246,7 @@ The firmware expects the buttons on these channels. Channel 7 and 15 stay empty.
 
 The LED data line runs from button to button, so an empty connector interrupts it. Put a jumper on pins 3 and 4 ("LED data in" and "LED data out") of CN8 and CN16 to pass the signal on. **Count from the triangle, which marks pin 1, and never touch pin 5 with the jumper, because it carries +5V.**
 
-Set the switch SW22 so that it bypasses the unused connectors CN17 to CN24. With the text on board C upright, this should be the left position, towards U6 and U7. If the case LEDs stay dark, try the other position.
+Set the switch SW22 so that it bypasses the unused connectors CN17 to CN24. With the text on board C upright, this is the left position, towards U6 and U7. If the case LEDs stay dark, try the other position.
 
 ### Cable routing
 
