@@ -130,7 +130,7 @@ You'll need some other hardware to assemble the whole controller:
 * 2x 5-pin JST PH 2.0mm cables, 30cm, to connect board B and board C
 * 3x 4-pin JST PH 2.0mm cables, 20cm, to connect board A and board B
 * 1x 0.96" I2C OLED display, 128x64 ([example](https://de.aliexpress.com/item/1005006365881525.html)), with a 4-pin JST PH 2.0mm cable. Get the larger version, about 27mm wide with 23.5mm between the mounting holes. There is also a smaller one that does not fit
-* 1x 4-pin male Mini-XLR panel socket ([example](https://de.aliexpress.com/item/1005004536975732.html)) with a 4-pin JST PH 2.0mm plug
+* 1x 4-pin male Mini-XLR panel socket ([example](https://de.aliexpress.com/item/1005004536975732.html)) with a 4-pin JST PH 2.0mm plug (see [Mini-XLR](#mini-xlr) for the pin order)
 * 1x 4-pin Mini-XLR to USB-A cable. You can't buy this one off the shelf, it is custom made. Solder it yourself or have it made for you (see [Mini-XLR](#mini-xlr) for the pins)
 * Screws and heat inserts for the case ([example for the inserts](https://de.aliexpress.com/item/1005005999396008.html)):
 
@@ -169,14 +169,25 @@ All JST PH cables between the boards and buttons connect pin 1 to pin 1, pin 2 t
 
 ### Mini-XLR
 
-| Mini-XLR pin | Signal | USB cable color |
-| --- | --- | --- |
-| 1 | D- | white |
-| 2 | GND | black |
-| 3 | D+ | green |
-| 4 | +5V | red |
+| Mini-XLR pin | Signal | USB cable color | JST pin on CN39 |
+| --- | --- | --- | --- |
+| 1 | D- | white | 1 |
+| 2 | GND | black | 4 |
+| 3 | D+ | green | 2 |
+| 4 | +5V | red | 3 |
 
-The cable is custom made. You need a USB-A cable with an open end and a 4-pin female Mini-XLR plug. Check every pin with a multimeter before you connect it to a PC or console.
+**The pin order of the Mini-XLR socket and the JST plug is not the same, so do not connect them 1 to 1.** This is the order on board B:
+
+![Drawing of the USB_MAIN connector CN39 on board B with the wires from left to right: GND black, +5V red, D+ green, D- white.](pictures/alpenmeisterTEv1_usb_connector.png)
+
+*Connector CN39 (USB_MAIN) on board B, seen from the top with the text upright. The small circle marks pin 1.*
+
+1. Hold the empty JST plug over CN39 the way it fits into the connector and mark the side of pin 1.
+2. Insert the wires into the plug from left to right as shown in the drawing: GND, +5V, D+, D-. A pre-made JST cable can have different colors, so go by the position and not by the color.
+3. Solder the other ends to the Mini-XLR socket. Use the pin numbers printed on the socket.
+4. Check all four connections with a multimeter before you plug it into board B. Swapping +5V and GND can destroy the board.
+
+The USB cable is custom made. You need a USB-A cable with an open end and a 4-pin female Mini-XLR plug. Check every pin with a multimeter before you connect it to a PC or console.
 
 **Alternative (not tested, at your own risk):** 4-pin GX12 connectors should fit into the same hole. The hole in the case is 12mm wide and the wall is 5mm thick. You need a GX12-4 panel socket and a matching plug for the cable. Use the same signals on both ends, the pin numbers of the table above only apply to Mini-XLR. Do not get GX16, it is too large.
 
