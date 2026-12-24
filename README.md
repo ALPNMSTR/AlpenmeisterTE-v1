@@ -10,7 +10,7 @@ Free to build, modify and share for non-commercial use. Commercial use needs my 
 
 The goal here was to build the perfect companion for any tournament setting: a controller sized for lap play, with adjustable hall effect arcade buttons and clever little details for carrying it around between sets. The USB cable wraps around the hooks on the case, so there is no need to unplug it, and a shoulder strap can be attached to the corners.
 
-It comes with acrylic panels on the top and bottom, so you can put in your favorite artwork. The buttons are standard arcade sizes (24mm and 30mm) with custom PCBs and Gateron Moonlight HE switches, and you can adjust their sensitivity from hair trigger to full press. The layout is a reduced [Butterfly Layout](https://github.com/ALPNMSTR/ButterflyLayout) with 14 buttons.
+It comes with acrylic panels on the top and bottom, so you can put in your favorite artwork. The buttons are standard arcade sizes (24mm and 30mm) with custom PCBs and Gateron Moonlight HE switches, and you can adjust their sensitivity from hair trigger to full press. The layout is a reduced [Butterfly Layout](https://github.com/ALPNMSTR/ButterflyLayout) with 14 buttons. It runs the open source controller firmware [GP2040-CE](https://gp2040-ce.info/).
 
 ## Features
 
@@ -19,7 +19,7 @@ It comes with acrylic panels on the top and bottom, so you can put in your favor
 * Mechanical lockout switch for the aux panel
 * Angled OLED display
 * Illuminated logo and player 1/2 LEDs
-* Internal USB host connector for an authentication dongle
+* Internal USB host connector for an authentication dongle, which some consoles need to accept the controller
 * Terminals for regular arcade buttons
 * Mini-XLR connector for the USB cable
 * 350 x 230 x 30 mm (37 mm with buttons), about 1.2 kg
@@ -33,9 +33,9 @@ You can find the files you need to print in `stls_to_print/`:
 * 1x `AlpenmeisterTEv1_frame.stl`: the case
 * 1x `AlpenmeisterTEv1_logo.stl`: the logo inlay, print this in a translucent material if you want it to light up
 
-The case is a single piece of 350mm x 230mm x 20mm, so you'll need a large printer. I recommend PLA for stiffness. If the case has to take more mechanical stress, PETG is the better choice.
+The case is a single piece of 350mm x 230mm x 20mm, so you'll need a large printer that can use the full 350mm. I recommend PLA for stiffness. If the case has to take more mechanical stress, PETG is the better choice.
 
-The files for the acrylic panels are in `acrylic/`. The buttons are mounted in the top panel, which has two layers:
+The files for the acrylic panels are in `acrylic/`. You can send them to a laser cutting service. The buttons are mounted in the top panel, which has two layers:
 
 * 1x `AlpenmeisterTEv1_top_outer_3mm.dxf`: outer layer, 3mm, with 24mm and 30mm button holes
 * 1x `AlpenmeisterTEv1_top_inner_2mm.dxf`: inner layer, 2mm, with larger holes that leave space for the button clips
@@ -46,7 +46,7 @@ The bottom panel has two identical layers:
 
 ## PCB Files
 
-You can find the files necessary to order the PCBs in `pcb/`. Every folder contains a gerber, a BOM and a CPL file. For one controller you'll need:
+You can find the files necessary to order the PCBs in `pcb/`. Every folder contains a gerber (the board itself), a BOM (the list of parts) and a CPL file (the positions of the parts). For one controller you'll need:
 
 | Quantity | Folder | Revision | Description |
 | --- | --- | --- | --- |
@@ -86,7 +86,7 @@ Ordering the PCBs will need some caution. If you want to order the boards please
 7. Click "Next"
 8. Click "Next"
 9. Click "Add BOM File" and choose the BOM file of the board, then click "Add CPL File" and choose the matching CPL file. Then click "Process BOM & CPL"
-10. You will then be presented with the components that are used on the board, they should be in stock and selected. Only then click "Next". Do not proceed if some are missing and you don't know what they do.
+10. You will then be presented with the components that are used on the board, they should be in stock and selected. Only then click "Next". Do not proceed if some are missing and you don't know what they do. Two cases are normal: `H1` to `H7` are only screw holes and have no part, and on board A the connectors `CN44` to `CN46` are not placed if you chose Bottom Side
 11. You might then see a prompt saying "The system detects components that may be offset from the PCB, does it try to automatically align it?" (sic). Click "Cancel".
 12. Click "Save to Cart". Then repeat steps 2 to 12 until `board_A`, `board_B`, `board_C`, `button_24mm` and `button_30mm` are all in your cart. Every board has its own gerber, BOM and CPL file
 13. Select all five boards in your cart and go through the "Secure Checkout" once, so you only pay shipping once
@@ -126,10 +126,11 @@ You'll need some other hardware to assemble the whole controller:
 * 14x Gateron Moonlight HE switches
 * 3x 30mm and 11x 24mm SiTong button housings: round, snap-in, for full size MX switches (not low profile)
 * Pointed flat head screws to fix the button PCBs in the housings: 6x M2.3x5 for the 30mm buttons and 22x M1.8x5 for the 24mm buttons. They are included if you buy complete SiTong buttons with switches
+* 3x 4-pin JST PH 2.0mm pin headers, straight, through-hole (B4B-PH-K-S, LCSC part C131334), only if you solder the connectors of board A yourself
 * 14x 5-pin JST PH 2.0mm cables for the buttons (see [Cable routing](#cable-routing) for the lengths)
 * 2x 5-pin JST PH 2.0mm cables, 30cm, to connect board B and board C
 * 3x 4-pin JST PH 2.0mm cables, 20cm, to connect board A and board B
-* 1x 0.96" I2C OLED display, 128x64 ([example](https://de.aliexpress.com/item/1005006365881525.html)), with a 4-pin JST PH 2.0mm cable. Get the larger version, about 27mm wide with 23.5mm between the mounting holes. There is also a smaller one that does not fit
+* 1x 0.96" I2C OLED display, 128x64 ([example](https://de.aliexpress.com/item/1005006365881525.html)), with a 4-pin JST PH 2.0mm cable. Get the larger version, about 27mm wide with 23.5mm between the mounting holes. There is also a smaller one that does not fit. **The pin order differs between sellers, so compare the labels on your display with CN37 (SDA, SCK, +5V, GND) and connect the wires by their names.** SCL is the same as SCK, VCC is the same as +5V
 * 1x 4-pin male Mini-XLR panel socket ([example](https://de.aliexpress.com/item/1005004536975732.html)) with a 4-pin JST PH 2.0mm plug (see [Mini-XLR](#mini-xlr) for the pin order)
 * 1x 4-pin Mini-XLR to USB-A cable. You can't buy this one off the shelf, it is custom made. Solder it yourself or have it made for you (see [Mini-XLR](#mini-xlr) for the pins)
 * Screws and heat inserts for the case ([example for the inserts](https://de.aliexpress.com/item/1005005999396008.html)):
@@ -146,18 +147,25 @@ You will also need:
 
 * 2x jumpers, 2.0mm pitch, for the empty button connectors
 * Zip ties
+* Braided sleeve or fabric tape for the cable bundle
+* Soldering iron and solder, also for the heat inserts
+* Multimeter
+* Small screwdriver and hex keys
+* JST PH contacts and a crimping tool, or cables that already have a plug on one end, for the display and the Mini-XLR socket
 * optional: shoulder strap
 * optional: authentication dongle
 
 ## Wiring
 
-**Please check the polarity of every cable with a multimeter before you connect it. JST PH cables are sold with both pin orders and a wrong cable will put 5V on the wrong pin and can destroy the boards.** Pin 1 is marked on the boards.
+**Please check the polarity of every cable with a multimeter before you connect it. JST PH cables are sold with both pin orders and a wrong cable will put 5V on the wrong pin and can destroy the boards.** Pin 1 is marked on the boards with a small circle, a dot or a triangle.
+
+Set the multimeter to continuity (the setting that beeps) and test the loose cable: pin 1 of one plug must only beep with pin 1 of the other plug, pin 2 only with pin 2 and so on.
 
 All JST PH cables between the boards and buttons connect pin 1 to pin 1, pin 2 to pin 2 and so on. Shops usually call this "reverse" or "opposite" direction. This applies to the controller and the kit board.
 
 ### Between the boards
 
-| Board B | connects to | Pins 1 to 5 |
+| Board B | connects to | Signals, starting with pin 1 |
 | --- | --- | --- |
 | CN40 (AUX1) | board A, CN44 (AUX1) | Start, Home, Select, Touch |
 | CN42 (AUX2) | board A, CN46 (AUX2) | Up, Left, Down, Right |
@@ -226,7 +234,9 @@ The firmware expects the buttons on these channels. Channel 7 and 15 stay empty.
 | 14 | CN15 | MUX1 CH6 | L1 | L1 | LB |
 | 15 | CN16 | MUX1 CH7 | - | - | - |
 
-The LED data line runs from button to button, so an empty connector interrupts it. Put a jumper on pins 3 and 4 ("LED data in" and "LED data out") of CN8 and CN16 to pass the signal on. Set the switch SW22 so that it bypasses the unused connectors CN17 to CN24. Otherwise the remaining button LEDs and all case LEDs stay dark.
+The LED data line runs from button to button, so an empty connector interrupts it. Put a jumper on pins 3 and 4 ("LED data in" and "LED data out") of CN8 and CN16 to pass the signal on. **Count from the triangle, which marks pin 1, and never touch pin 5 with the jumper, because it carries +5V.**
+
+Set the switch SW22 so that it bypasses the unused connectors CN17 to CN24. With the text on board C upright, this should be the left position, towards U6 and U7. If the case LEDs stay dark, try the other position.
 
 ### Cable routing
 
@@ -246,7 +256,7 @@ All button cables meet in the center below L1 and run as one bundle between L2 a
 * R1 is the tightest one and may need a longer cable, so check it before you bundle the cables.
 * Every cable has 5 wires. Use thin cables with a wire diameter of 1.3mm or less, because there are only about 5mm between the plugs on board C and the bottom panel.
 * Turn the button PCBs so that their connectors face the center.
-* Connect the upper row on board C first (CN9 to CN15), then the lower row (CN1 to CN7). Bend the cables flat towards the window and do not bundle them on top of the board.
+* Connect the upper row on board C first (CN9 to CN15), then the lower row (CN1 to CN7). Bend the cables flat towards the large opening of the case and do not bundle them on top of the board.
 * Fold spare cable inside the bundle between L2 and board C, then cover the bundle with a braided sleeve or fabric tape.
 
 ## Assembly
@@ -255,18 +265,18 @@ All button cables meet in the center below L1 and run as one bundle between L2 a
 
 *This photo shows an alternative wiring with different cable lengths. The buttons are mapped completely differently here, so do not copy the connections from the photo. Use the table in [Button connections](#button-connections) instead.*
 
-1. Flash firmware onto board B. Follow [these instructions](https://gp2040-ce.info/installation/). Use the `AlpenmeisterTEv1` firmware, version 0.8.0 or newer, from the [GP2040-CE downloads page](https://gp2040-ce.info/downloads).
+1. Flash firmware onto board B. Follow [these instructions](https://gp2040-ce.info/installation/). Use the `AlpenmeisterTEv1` firmware, version 0.8.0 or newer, from the [GP2040-CE downloads page](https://gp2040-ce.info/downloads). Connect the USB-C port of board B to your PC, hold the BOOTSEL button and press RESET. A new drive appears, copy the firmware file onto it. **Only use the USB-C port while the Mini-XLR cable is not connected, never use both at the same time.**
 2. Melt the heat inserts into the case: 6x M4 on the top, 6x M3 on the bottom and 6x M3 for the boards (2 per board). The case has 8 holes for the boards, but 2 of them are not needed: boards A and B have two holes right next to each other at the outer end, use only one of them.
 3. Put the logo, the OLED display and the Mini-XLR socket into the case.
-4. Solder the three connectors to the top side of board A if they were not assembled for you, then screw boards A, B and C into the case. Board A goes behind the aux panel, board B behind the logo and board C into the bottom part.
+4. Solder the three connectors to the top side of board A if they were not assembled for you. The pins are not in the middle of the connector, so turn it until it fills the white outline on the board. Then screw boards A, B and C into the case. Board A goes behind the aux panel, board B behind the logo and board C into the bottom part.
 5. Connect the boards, the OLED display and the Mini-XLR socket (see [Wiring](#wiring)).
 6. Put the switches and button PCBs into the button housings and fix the PCBs with the small screws.
-7. Put the top acrylic panel, with the optional artwork underneath, onto the case and insert the buttons.
+7. Put the top acrylic panel, with the optional artwork underneath, onto the case, screw it on with the 6x M4x10 screws and insert the buttons. The three 30mm buttons are L1, L2 and Up.
 8. Connect each button to its channel on board C, put the jumpers on CN8 and CN16 and set SW22.
 9. Route the cables and tie them together with zip ties (see [Cable routing](#cable-routing)).
 10. optional: Connect the authentication dongle to the USB host port on board B.
-11. Connect the controller to a PC and test all buttons and LEDs.
-12. Put on both layers of the bottom acrylic panel and screw them on.
+11. Connect the controller to a PC and test all buttons and LEDs. To change settings, for example the sensitivity of the buttons, hold Start while you plug in the controller and open http://192.168.7.1 in your browser. You can find more in the documentation of the [web configurator](https://gp2040-ce.info/web-configurator/) and the [hall effect add-on](https://gp2040-ce.info/add-ons/hall-effect-trigger).
+12. Put on both layers of the bottom acrylic panel and screw them on with the 6x M3x8 screws.
 13. Enjoy.
 
 ## Kit Board
