@@ -1,6 +1,9 @@
 # Alpenmeister TE v1 Controller
 also known as Alpenmeister Tournament Edition
 
+> [!IMPORTANT]
+> **This is definitely not a beginner project.** Please read this guide completely from start to finish before you order parts or start building. The build has many individual steps, and some of them are challenging.
+
 ![Front view of a leverless controller with a black case, a clear acrylic cover and transparent hall effect buttons.](pictures/alpenmeisterTEv1_front.jpg)
 ![Tilted view of the same leverless controller.](pictures/alpenmeisterTEv1_tilt.jpg)
 ![The controller in the dark with illuminated buttons, logo and case.](pictures/alpenmeisterTEv1_lighting.jpg)
@@ -291,7 +294,7 @@ All button cables meet in the center below L1 and run as one bundle between L2 a
 
 ## Kit Board
 
-![The kit board with labels for its connectors.](pictures/alpenmeisterTEv1_kit.jpg)
+![Drawing of the kit board with labels for all connectors, buttons and screw terminals.](pictures/alpenmeisterTEv1_kit.png)
 
 The kit board (`pcb/kit`, revision 1.0) is a universal board for your own builds. It has the same footprint as an Advanced Breakout Board or a Brook Fighting Board and combines the functions of boards B and C:
 
