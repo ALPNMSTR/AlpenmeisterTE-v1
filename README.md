@@ -276,7 +276,7 @@ All button cables meet in the center below L1 and run as one bundle between L2 a
 
 ![Back view of the controller, showing the boards at the top, the hall effect board at the bottom and the button cables.](pictures/alpenmeisterTEv1_back.jpg)
 
-*This photo shows an alternative wiring with different cable lengths. The buttons are mapped completely differently here, so do not copy the connections from the photo. Use the table in [Button connections](#button-connections) instead.*
+*This photo shows an alternative wiring with different cable lengths. The buttons are mapped completely differently here, so do not copy the connections from the photo. Use the table in [Button connections](#button-connections) instead. The L3 button on the right and its cable were added to the photo afterwards, so the cable does not appear on board C.*
 
 1. Flash firmware onto board B. Follow [these instructions](https://gp2040-ce.info/installation/). Use the `AlpenmeisterTEv1` firmware, version 0.8.0 or newer, from the [GP2040-CE downloads page](https://gp2040-ce.info/downloads). Connect the USB-C port of board B to your PC, hold the BOOTSEL button and press RESET. A new drive appears, copy the firmware file onto it. **Only use the USB-C port while the Mini-XLR cable is not connected, never use both at the same time.**
 2. Melt the heat inserts into the case: 6x M4 on the top, 6x M3 on the bottom and 6x M3 for the boards (2 per board). The case has 8 holes for the boards, but 2 of them are not needed: boards A and B have two holes right next to each other at the outer end, use only one of them.
