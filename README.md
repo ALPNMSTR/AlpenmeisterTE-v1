@@ -274,6 +274,8 @@ All button cables meet in the center below L1 and run as one bundle between L2 a
 
 ## Assembly
 
+![Exploded view of the controller with all parts labeled, from the button housings at the top to the bottom panel screws.](pictures/alpenmeisterTEv1_exploded.png)
+
 ![Back view of the controller, showing the boards at the top, the hall effect board at the bottom and the button cables.](pictures/alpenmeisterTEv1_back.jpg)
 
 *This photo shows an alternative wiring with different cable lengths. The buttons are mapped completely differently here, so do not copy the connections from the photo. Use the table in [Button connections](#button-connections) instead.*
